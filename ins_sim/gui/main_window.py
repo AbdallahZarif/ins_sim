@@ -9,11 +9,12 @@ background QThread via SimulationWorker so the UI stays responsive.
 import math
 import sys
 import threading
+from importlib.resources import files
 from pathlib import Path
 
 from PySide6.QtCore import (QByteArray, QElapsedTimer, QObject, QSettings, QThread,
                             QTimer, Qt, Signal)
-from PySide6.QtGui import QFontDatabase, QKeySequence, QShortcut
+from PySide6.QtGui import QFontDatabase, QIcon, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QApplication,
     QCheckBox,
@@ -83,6 +84,11 @@ class _ExportJob(QObject):
             self.finished.emit(str(out))
 
 
+def app_icon() -> QIcon:
+    """Load the packaged raster icon for the window and taskbar."""
+    return QIcon(str(files("ins_sim.gui").joinpath("assets/app.png")))
+
+
 class MainWindow(QMainWindow):
     """Top-level window: control panel on the left, visualization tabs on the right.
 
@@ -105,6 +111,7 @@ class MainWindow(QMainWindow):
         """
         super().__init__(parent)
         self.setWindowTitle("INS Monte Carlo Simulator")
+        self.setWindowIcon(app_icon())
         self.resize(1200, 700)
         self._settings = settings
 
@@ -666,6 +673,7 @@ def user_settings() -> QSettings:
 def main() -> None:
     """Launches the GUI event loop (blocks until the window closes)."""
     app = QApplication(sys.argv)
+    app.setWindowIcon(app_icon())
     window = MainWindow(settings=user_settings())
     window.show()
     sys.exit(app.exec())
