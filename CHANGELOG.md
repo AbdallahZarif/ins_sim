@@ -58,6 +58,9 @@ version may change the API.
   results would need more than half of the computer's memory (for example
   1000 trials at a 0.01 s time step, about 58 GB), **Run Simulation** says
   how much and asks before anything is allocated. ([#17])
+- **An application icon.** The window, the taskbar and the packaged
+  Windows `.exe` show the app's own icon. Contributed by
+  [@AbdallahZarif](https://github.com/AbdallahZarif). ([#28])
 
 ### Changed
 
@@ -123,6 +126,7 @@ version may change the API.
 [#21]: https://github.com/jorgieo/ins_sim/issues/21
 [#22]: https://github.com/jorgieo/ins_sim/issues/22
 [#23]: https://github.com/jorgieo/ins_sim/issues/23
+[#28]: https://github.com/jorgieo/ins_sim/issues/28
 [#36]: https://github.com/jorgieo/ins_sim/issues/36
 [#41]: https://github.com/jorgieo/ins_sim/issues/41
 [#42]: https://github.com/jorgieo/ins_sim/issues/42
